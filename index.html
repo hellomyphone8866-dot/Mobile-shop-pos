@@ -2,10 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hello My Phone POS</title>
-
 <style>
 * { box-sizing: border-box; }
 body {
@@ -14,7 +12,8 @@ body {
   background: #EADBC5;
   color: #40291D;
 }
-.page {
+[hidden] { display: none !important; }
+#login {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -24,82 +23,174 @@ body {
 }
 .logo {
   width: 100%;
-  max-width: 300px;
+  max-width: 220px;
   display: block;
+  border-radius: 16px;
 }
 .brand {
   font-size: 12px;
   letter-spacing: 3px;
-  margin-bottom: 24px;
+  margin: 12px 0 24px;
 }
 .panel {
   width: 100%;
   max-width: 420px;
-  padding: 26px;
+  padding: 24px;
   background: #FFF9F0;
   border-radius: 24px;
   box-shadow: 0 8px 28px #40291D15;
 }
-h1 { margin: 0 0 8px; font-size: 26px; }
+h1 { font-size: 26px; margin: 0 0 8px; }
 p { color: #806653; }
-label {
-  display: block;
-  margin: 20px 0 8px;
-  font-weight: 600;
-}
-input {
-  width: 100%;
-  padding: 15px;
-  font-size: 16px;
-  border: 1px solid #CDBAA5;
-  border-radius: 12px;
-  background: white;
-  color: #40291D;
-}
 button {
   width: 100%;
-  margin-top: 24px;
   padding: 16px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #40291D;
   color: #FFF9F0;
-  font-size: 17px;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
 }
-footer {
-  margin-top: 24px;
-  font-size: 12px;
+#dashboard {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+header {
+  background: #FFF9F0;
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.summary {
+  background: #40291D;
+  color: #FFF9F0;
+  padding: 24px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.amount {
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.menu button {
+  background: #FFF9F0;
+  color: #40291D;
+  min-height: 100px;
+  border: 1px solid #D8C5AE;
+}
+.menu span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+#detail { margin-top: 16px; }
+.small {
+  font-size: 13px;
   color: #806653;
 }
 </style>
 </head>
 <body>
-<div class="page">
-  <img src="./IMG_2538.jpeg" alt="Hello My Phone" class="logo">
+
+<section id="login">
+  <img class="logo" src="./IMG_2538.jpeg"
+       alt="Hello My Phone">
   <div class="brand">POINT OF SALE</div>
 
-  <section class="panel">
-    <h1>เข้าสู่ระบบ</h1>
-    <p>ระบบจัดการร้านสำหรับพนักงาน</p>
-
-    <label for="username">ชื่อผู้ใช้งาน</label>
-    <input id="username"
-      placeholder="กรอกชื่อผู้ใช้งาน" disabled>
-
-    <label for="password">รหัสผ่าน</label>
-    <input id="password" type="password"
-      placeholder="กรอกรหัสผ่าน" disabled>
-
-    <button type="button" disabled>
-      เข้าสู่ระบบ
+  <div class="panel">
+    <h1>Hello My Phone</h1>
+    <p>ระบบจัดการร้านโทรศัพท์มือถือ</p>
+    <button onclick="openDashboard()">
+      เข้าสู่หน้าทดลอง
     </button>
-    <p style="font-size:12px;text-align:center">
-      หน้าตัวอย่าง — ยังไม่เปิดใช้งานบัญชี
-    </p>
+    <p class="small">โหมดทดลอง ยังไม่ใช่ระบบบัญชีจริง</p>
+  </div>
+</section>
+
+<main id="dashboard" hidden>
+  <header>
+    <h1>Hello My Phone</h1>
+    <p>ระบบจัดการร้าน POS</p>
+    <div id="today" class="small"></div>
+  </header>
+
+  <div class="summary">
+    ยอดขายวันนี้
+    <div class="amount">฿0.00</div>
+    <div style="font-size:12px;margin-top:8px">
+      ข้อมูลตัวอย่าง
+    </div>
+  </div>
+
+  <h2>เมนูหลัก</h2>
+  <div class="menu">
+    <button onclick="showMenu('ขายสินค้า')">
+      <span>🛒</span>ขายสินค้า
+    </button>
+    <button onclick="showMenu('คลังสินค้า')">
+      <span>📦</span>คลังสินค้า
+    </button>
+    <button onclick="showMenu('ประวัติการขาย')">
+      <span>🧾</span>ประวัติการขาย
+    </button>
+    <button onclick="showMenu('จัดการพนักงาน')">
+      <span>👥</span>พนักงาน
+    </button>
+    <button onclick="showMenu('รายงานยอดขาย')">
+      <span>📊</span>รายงาน
+    </button>
+    <button onclick="showMenu('ตั้งค่าร้าน')">
+      <span>⚙️</span>ตั้งค่าร้าน
+    </button>
+  </div>
+
+  <section id="detail" class="panel" hidden>
+    <h2 id="menuTitle"></h2>
+    <p>เมนูนี้อยู่ระหว่างพัฒนา</p>
+    <button onclick="this.parentElement.hidden=true">
+      ปิดเมนู
+    </button>
   </section>
 
-  <footer>Hello My Phone · POS System</footer>
-</div>
+  <button style="margin-top:24px"
+          onclick="backToStart()">
+    ออกจากโหมดทดลอง
+  </button>
+</main>
+
+<script>
+function openDashboard() {
+  document.getElementById("login").hidden = true;
+  document.getElementById("dashboard").hidden = false;
+  document.getElementById("today").textContent =
+    new Date().toLocaleDateString("th-TH", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+function showMenu(name) {
+  document.getElementById("menuTitle").textContent = name;
+  document.getElementById("detail").hidden = false;
+  document.getElementById("detail").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+function backToStart() {
+  document.getElementById("dashboard").hidden = true;
+  document.getElementById("login").hidden = false;
+  document.getElementById("detail").hidden = true;
+  window.scrollTo(0, 0);
+}
+</script>
 </body>
 </html>
