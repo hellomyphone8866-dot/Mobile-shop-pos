@@ -1,339 +1,108 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hello My Phone POS</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+:root{
+--cream:#FAF0DF;
+--beige:#EAD2B2;
+--brown:#51321F;
+--dark:#40291D;
+--border:#D8B58F;
+--caramel:#D5AB80;
 }
 
-:root {
-  --cream: #FAF0DF;
-  --beige: #EAD2B2;
-  --brown: #51321F;
-  --dark: #40291D;
-  --border: #D8B58F;
-  --caramel: #D5AB80;
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+color:var(--brown);
+background:linear-gradient(165deg,#EAD2B2,#F4E2C8 48%,#E3BD94);
+min-height:100vh;
 }
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont,
-               Arial, sans-serif;
-  color: var(--brown);
-  background:
-    radial-gradient(ellipse at 0% 10%,
-      #F8E7CD 0%, transparent 55%),
-    radial-gradient(ellipse at 100% 75%,
-      #F5E4CA 0%, transparent 50%),
-    linear-gradient(165deg,
-      #EAD2B2, #F4E2C8 48%, #E3BD94);
-  min-height: 100vh;
+[hidden]{display:none!important}
+button{font-family:inherit;cursor:pointer;border:0}
+input{
+width:100%;padding:15px;margin:8px 0 15px;
+border:1px solid var(--border);border-radius:12px;
+font-size:16px;background:#fff;
 }
-
-[hidden] {
-  display: none !important;
+.primary{
+width:100%;padding:16px;border-radius:15px;
+background:var(--dark);color:white;
+font-size:16px;font-weight:700;margin:10px 0;
 }
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: 0;
-  -webkit-tap-highlight-color: transparent;
+.panel{
+width:100%;max-width:420px;padding:24px;
+background:#FFF8EC;border-radius:24px;
+border:1px solid var(--border);
+box-shadow:0 6px 0 #D9B58E;
 }
-
-button:active {
-  transform: scale(.97);
+#login{
+min-height:100vh;display:flex;
+flex-direction:column;align-items:center;
+justify-content:center;padding:24px;
 }
-
-/* หน้าเข้าสู่ระบบ */
-
-#login {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+.logo{width:100%;max-width:190px;border-radius:20px}
+.brand{font-size:12px;letter-spacing:3px;margin:14px 0 24px}
+#dashboard{max-width:800px;margin:auto;padding:16px 16px 40px}
+.hero{
+position:relative;overflow:hidden;min-height:190px;
+padding:24px 14px 18px;border-radius:26px;
+margin-bottom:16px;background:linear-gradient(110deg,#FFF6E8,#F3DFC2);
+border:1px solid #F8E8D2;
 }
-
-.logo {
-  width: 100%;
-  max-width: 220px;
-  display: block;
-  border-radius: 20px;
+.hero-content{position:relative;z-index:2;width:65%}
+.hero h1{font-size:clamp(24px,5.7vw,42px);line-height:1.12;color:#51321F}
+.hero-sub{font-size:16px;font-weight:700;margin-top:10px}
+.date-pill{
+display:inline-flex;padding:9px 12px;margin-top:12px;
+background:#FFF8EC;border-radius:30px;font-size:13px;
 }
-
-.brand {
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin: 14px 0 24px;
+.bear{
+position:absolute;right:0;bottom:0;width:36%;
+height:95%;object-fit:contain;object-position:right bottom;
 }
-
-.panel {
-  width: 100%;
-  max-width: 420px;
-  padding: 24px;
-  background: #FFF8EC;
-  border-radius: 24px;
-  border: 1px solid var(--border);
-  box-shadow: 0 6px 0 #D9B58E;
+.summary{
+background:linear-gradient(120deg,#50311E,#68432B);
+color:#FFF9F0;padding:22px 20px;border-radius:26px;
+min-height:140px;margin-bottom:25px;
 }
-
-h1, h2, p {
-  margin: 0;
+.amount{font-size:38px;font-weight:800;margin:8px 0}
+.menu-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.menu-heading h2{font-size:24px}
+.menu-heading:after{content:"";flex:1;height:3px;background:#D5AB80}
+.menu{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
 }
-
-p {
-  color: #806653;
-  line-height: 1.6;
+.menu button{
+background:#FAF1E3;color:var(--brown);min-height:116px;
+padding:15px 6px;border:2px solid var(--border);
+border-radius:22px;box-shadow:0 5px 0 #DDBB96;
+font-size:17px;font-weight:700;
 }
-
-.primary {
-  width: 100%;
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--dark);
-  color: #FFF9F0;
-  font-size: 16px;
-  font-weight: 700;
-  margin: 14px 0;
+.menu button span{display:block;font-size:30px;margin-bottom:8px}
+#detail{margin-top:22px;max-width:none}
+.small{font-size:13px;color:#806653;line-height:1.6}
+.status{padding:12px;background:#F3E2CB;border-radius:12px;margin:12px 0}
+.error{color:#B42318;background:#FEE4E2;padding:12px;border-radius:12px}
+.exit{
+margin-top:24px;padding:14px;width:100%;
+border-radius:14px;color:#69432C;background:#F3E2CB;
 }
-
-/* หน้า Dashboard */
-
-#dashboard {
-  max-width: 800px;
-  margin: auto;
-  padding: 16px;
-  padding-bottom: 36px;
-}
-
-/* ส่วนหัวร้าน */
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 190px;
-  padding: 24px 14px 18px;
-  border-radius: 26px;
-  margin-bottom: 16px;
-  background:
-    linear-gradient(110deg,
-      #FFF6E8, #F3DFC2);
-  border: 1px solid #F8E8D2;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  width: 65%;
-}
-
-.hero h1 {
-  font-size: clamp(24px, 5.7vw, 42px);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -1px;
-  color: #51321F;
-}
-
-.hero-sub {
-  font-size: clamp(14px, 3.5vw, 21px);
-  font-weight: 700;
-  margin-top: 10px;
-  color: #69432C;
-}
-
-.date-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 12px;
-  margin-top: 12px;
-  background: #FFF8EC;
-  border-radius: 30px;
-  box-shadow: 0 3px 0 #E5C9A7;
-  font-size: clamp(12px, 3vw, 17px);
-  font-weight: 600;
-}
-
-.bear {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 36%;
-  height: 95%;
-  object-fit: contain;
-  object-position: right bottom;
-  pointer-events: none;
-}
-
-/* การ์ดยอดขาย */
-
-.summary {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(120deg,
-    #50311E, #68432B);
-  color: #FFF9F0;
-  padding: 22px 20px;
-  border-radius: 26px;
-  min-height: 145px;
-  box-shadow: 0 6px 0 #D6B18A;
-  margin-bottom: 25px;
-}
-
-.summary-content {
-  position: relative;
-  z-index: 2;
-  width: 62%;
-}
-
-.summary-label {
-  font-size: clamp(16px, 4vw, 23px);
-  font-weight: 700;
-  color: #FFF2DF;
-}
-
-.amount {
-  font-size: clamp(34px, 8vw, 58px);
-  font-weight: 800;
-  line-height: 1.2;
-  margin: 5px 0 8px;
-  letter-spacing: -1px;
-}
-
-.summary-note {
-  border-top: 1px solid #A47A56;
-  padding-top: 7px;
-  font-size: 13px;
-  color: #F7E5CE;
-}
-
-.sales-art {
-  position: absolute;
-  right: 4px;
-  bottom: 5px;
-  width: 36%;
-  height: 90%;
-  object-fit: contain;
-  object-position: right bottom;
-  pointer-events: none;
-}
-
-/* เมนูหลัก */
-
-.menu-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 16px;
-}
-
-.menu-heading h2 {
-  font-size: 24px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.menu-heading::after {
-  content: "";
-  flex: 1;
-  height: 3px;
-  border-radius: 4px;
-  background: #D5AB80;
-}
-
-.menu {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.menu button {
-  background: #FAF1E3;
-  color: var(--brown);
-  min-height: 116px;
-  padding: 12px 6px;
-  border: 2px solid var(--border);
-  border-radius: 22px;
-  box-shadow: 0 5px 0 #DDBB96;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: clamp(16px, 4vw, 21px);
-  font-weight: 700;
-}
-
-.menu img {
-  width: 66px;
-  height: 58px;
-  object-fit: contain;
-}
-
-#detail {
-  margin-top: 22px;
-  max-width: none;
-}
-
-#detail h2 {
-  margin-bottom: 10px;
-}
-
-.small {
-  font-size: 13px;
-  color: #806653;
-}
-
-.exit {
-  margin-top: 24px;
-  padding: 12px;
-  width: 100%;
-  border-radius: 14px;
-  color: #69432C;
-  background: #F3E2CB;
-  font-size: 14px;
-}
-
-@media (min-width: 600px) {
-  #dashboard {
-    padding: 24px;
-  }
-
-  .hero {
-    min-height: 240px;
-    padding: 30px;
-  }
-
-  .menu button {
-    min-height: 150px;
-  }
-}
-
-@media (max-width: 360px) {
-  #dashboard {
-    padding: 12px;
-  }
-
-  .hero {
-    min-height: 170px;
-  }
-
-  .menu {
-    gap: 10px;
-  }
-
-  .menu button {
-    min-height: 100px;
-  }
+.userbar{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+@media(min-width:600px){
+#dashboard{padding:24px}
+.hero{min-height:240px;padding:30px}
+.menu button{min-height:145px}
 }
 </style>
 </head>
@@ -341,193 +110,255 @@ p {
 <body>
 
 <section id="login">
+<img class="logo" src="./IMG_2538.jpeg" alt="Hello My Phone">
+<div class="brand">POINT OF SALE</div>
 
-  <img class="logo"
-       src="./IMG_2538.jpeg"
-       alt="Hello My Phone">
+<div class="panel">
+<h1>Hello My Phone</h1>
+<p>ระบบจัดการร้านโทรศัพท์มือถือ</p>
 
-  <div class="brand">POINT OF SALE</div>
+<form id="loginForm">
+<label>อีเมล</label>
+<input id="email" type="email" placeholder="กรอกอีเมล" required autocomplete="username">
 
-  <div class="panel">
+<label>รหัสผ่าน</label>
+<input id="password" type="password" placeholder="กรอกรหัสผ่าน" required autocomplete="current-password">
 
-    <h1>Hello My Phone</h1>
+<button class="primary" id="loginButton" type="submit">
+เข้าสู่ระบบ
+</button>
+</form>
 
-    <p>ระบบจัดการร้านโทรศัพท์มือถือ</p>
-
-    <button class="primary"
-            onclick="openDashboard()">
-      เข้าสู่หน้าทดลอง
-    </button>
-
-    <p class="small">
-      โหมดทดลอง ยังไม่ใช่ระบบบัญชีจริง
-    </p>
-
-  </div>
-
+<div id="loginMessage" class="small" aria-live="polite">
+เข้าสู่ระบบด้วยบัญชีที่เจ้าของร้านสร้างให้
+</div>
+</div>
 </section>
 
 <main id="dashboard" hidden>
 
-  <header class="hero">
+<header class="hero">
+<div class="hero-content">
+<h1>Hello My Phone</h1>
+<div class="hero-sub">ระบบจัดการร้าน POS</div>
+<div class="date-pill" id="today"></div>
+</div>
+<img class="bear" src="./bear.webp" alt="">
+</header>
 
-    <div class="hero-content">
+<div class="userbar">
+<div>
+<strong id="userName"></strong>
+<div class="small" id="userRole"></div>
+</div>
+</div>
 
-      <h1>Hello My Phone</h1>
+<section class="summary">
+<div>↗ ยอดขายวันนี้</div>
+<div class="amount">฿0.00</div>
+<div class="small" style="color:#F7E5CE">
+ระบบยอดขายออนไลน์อยู่ระหว่างพัฒนา
+</div>
+</section>
 
-      <div class="hero-sub">
-        ระบบจัดการร้าน POS
-      </div>
+<div class="menu-heading"><h2>เมนูหลัก</h2></div>
+<nav class="menu" id="menu"></nav>
 
-      <div class="date-pill">
-        <span>▣</span>
-        <span id="today"></span>
-      </div>
+<section id="detail" class="panel" hidden>
+<h2 id="menuTitle"></h2>
+<p id="menuDescription"></p>
+<button class="primary" onclick="closeDetail()">ปิดเมนู</button>
+</section>
 
-    </div>
-
-    <img class="bear"
-         src="./bear.webp"
-         alt="หมีน้อยประจำร้าน">
-
-  </header>
-
-  <section class="summary">
-
-    <div class="summary-content">
-
-      <div class="summary-label">
-        ↗ ยอดขายวันนี้
-      </div>
-
-      <div class="amount">
-        ฿0.00
-      </div>
-
-      <div class="summary-note">
-        ⓘ ข้อมูลตัวอย่าง
-      </div>
-
-    </div>
-
-    <img class="sales-art"
-         src="./sales.webp"
-         alt="ใบเสร็จและเหรียญ">
-
-  </section>
-
-  <div class="menu-heading">
-    <h2>เมนูหลัก</h2>
-  </div>
-
-  <nav class="menu">
-
-    <button onclick="showMenu('ขายสินค้า')">
-      <img src="./cart.webp" alt="">
-      ขายสินค้า
-    </button>
-
-    <button onclick="showMenu('คลังสินค้า')">
-      <img src="./stock.webp" alt="">
-      คลังสินค้า
-    </button>
-
-    <button onclick="showMenu('ประวัติการขาย')">
-      <img src="./history.webp" alt="">
-      ประวัติการขาย
-    </button>
-
-    <button onclick="showMenu('จัดการพนักงาน')">
-      <img src="./staff.webp" alt="">
-      พนักงาน
-    </button>
-
-    <button onclick="showMenu('รายงานยอดขาย')">
-      <img src="./report.webp" alt="">
-      รายงาน
-    </button>
-
-    <button onclick="showMenu('ตั้งค่าร้าน')">
-      <img src="./settings.webp" alt="">
-      ตั้งค่าร้าน
-    </button>
-
-  </nav>
-
-  <section id="detail" class="panel" hidden>
-
-    <h2 id="menuTitle"></h2>
-
-    <p>เมนูนี้อยู่ระหว่างพัฒนา</p>
-
-    <button class="primary"
-            onclick="this.parentElement.hidden=true">
-      ปิดเมนู
-    </button>
-
-  </section>
-
-  <button class="exit"
-          onclick="backToStart()">
-    ออกจากโหมดทดลอง
-  </button>
-
+<button class="exit" onclick="logout()">ออกจากระบบ</button>
 </main>
 
 <script>
+const SUPABASE_URL =
+'https://gkpvspjxjrlglyfluqgk.supabase.co';
 
-function updateDate() {
+const SUPABASE_KEY =
+'sb_publishable_QwJFO1mZZ8rplcMJgyd3JQ_n_nrs9HT';
 
-  document.getElementById("today").textContent =
-    new Date().toLocaleDateString("th-TH", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "Asia/Bangkok"
-    });
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
+let currentProfile = null;
+
+const menus = [
+{ name:'ขายสินค้า', icon:'🛒', roles:['owner','staff'],
+description:'ระบบขายสินค้าจะพัฒนาในขั้นตอนถัดไป' },
+
+{ name:'คลังสินค้า', icon:'📦', roles:['owner','staff'],
+description:'ระบบคลังสินค้าออนไลน์จะพัฒนาในขั้นตอนถัดไป' },
+
+{ name:'ประวัติการขาย', icon:'🧾', roles:['owner','staff'],
+description:'เจ้าของร้านดูประวัติทั้งหมด พนักงานดูเฉพาะรายการของตัวเอง' },
+
+{ name:'จัดการสินค้า', icon:'📱', roles:['owner'],
+description:'สำหรับเพิ่ม แก้ไข และจัดการสินค้า' },
+
+{ name:'จัดการพนักงาน', icon:'👥', roles:['owner'],
+description:'ระบบเพิ่มและระงับบัญชีพนักงานจะพัฒนาในขั้นตอนถัดไป' },
+
+{ name:'รายงานยอดขาย', icon:'📊', roles:['owner'],
+description:'รายงานยอดขายของร้าน' },
+
+{ name:'ตั้งค่าร้าน', icon:'⚙️', roles:['owner'],
+description:'ตั้งค่าร้าน Hello My Phone' }
+];
+
+function updateDate(){
+document.getElementById('today').textContent =
+'▣ '+new Date().toLocaleDateString('th-TH',{
+day:'numeric',month:'long',year:'numeric',
+timeZone:'Asia/Bangkok'
+});
 }
 
-function openDashboard() {
-
-  document.getElementById("login").hidden = true;
-
-  document.getElementById("dashboard").hidden = false;
-
-  updateDate();
-
-  window.scrollTo(0, 0);
-
+function message(text,isError=false){
+const el=document.getElementById('loginMessage');
+el.textContent=text;
+el.className=isError?'error':'small';
 }
 
-function showMenu(name) {
+async function loadProfile(user){
+const {data,error}=await db
+.from('profiles')
+.select('id,display_name,role,is_active')
+.eq('id',user.id)
+.single();
 
-  document.getElementById("menuTitle").textContent =
-    name;
-
-  document.getElementById("detail").hidden = false;
-
-  document.getElementById("detail").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
+if(error || !data){
+throw new Error('ไม่พบข้อมูลโปรไฟล์ กรุณาติดต่อเจ้าของร้าน');
 }
 
-function backToStart() {
-
-  document.getElementById("dashboard").hidden = true;
-
-  document.getElementById("login").hidden = false;
-
-  document.getElementById("detail").hidden = true;
-
-  window.scrollTo(0, 0);
-
+if(data.is_active!==true){
+throw new Error('บัญชีนี้ถูกระงับ กรุณาติดต่อเจ้าของร้าน');
 }
 
-setInterval(updateDate, 60000);
+if(!['owner','staff'].includes(data.role)){
+throw new Error('บัญชีนี้ไม่มีสิทธิ์เข้าใช้งาน');
+}
 
+return data;
+}
+
+function renderDashboard(profile,user){
+currentProfile=profile;
+
+document.getElementById('login').hidden=true;
+document.getElementById('dashboard').hidden=false;
+
+document.getElementById('userName').textContent =
+profile.display_name || user.email;
+
+document.getElementById('userRole').textContent =
+profile.role==='owner'?'เจ้าของร้าน (Owner)':'พนักงาน (Staff)';
+
+const menu=document.getElementById('menu');
+menu.innerHTML='';
+
+menus.filter(item=>item.roles.includes(profile.role))
+.forEach(item=>{
+const button=document.createElement('button');
+const icon=document.createElement('span');
+icon.textContent=item.icon;
+button.appendChild(icon);
+button.appendChild(document.createTextNode(item.name));
+button.onclick=()=>showMenu(item);
+menu.appendChild(button);
+});
+
+updateDate();
+window.scrollTo(0,0);
+}
+
+function showMenu(item){
+document.getElementById('menuTitle').textContent=item.name;
+document.getElementById('menuDescription').textContent=item.description;
+document.getElementById('detail').hidden=false;
+document.getElementById('detail').scrollIntoView({
+behavior:'smooth',block:'center'
+});
+}
+
+function closeDetail(){
+document.getElementById('detail').hidden=true;
+}
+
+document.getElementById('loginForm').addEventListener('submit',
+async function(e){
+e.preventDefault();
+
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+const button=document.getElementById('loginButton');
+
+button.disabled=true;
+button.textContent='กำลังเข้าสู่ระบบ...';
+message('กำลังตรวจสอบบัญชี...');
+
+try{
+const {data,error}=await db.auth.signInWithPassword({
+email,password
+});
+
+if(error) throw error;
+
+try{
+const profile=await loadProfile(data.user);
+renderDashboard(profile,data.user);
+}catch(profileError){
+await db.auth.signOut();
+throw profileError;
+}
+
+}catch(error){
+message(error.message || 'เข้าสู่ระบบไม่สำเร็จ',true);
+}finally{
+button.disabled=false;
+button.textContent='เข้าสู่ระบบ';
+}
+});
+
+async function logout(){
+await db.auth.signOut();
+currentProfile=null;
+document.getElementById('dashboard').hidden=true;
+document.getElementById('login').hidden=false;
+document.getElementById('password').value='';
+document.getElementById('detail').hidden=true;
+message('ออกจากระบบเรียบร้อยแล้ว');
+window.scrollTo(0,0);
+}
+
+async function checkSession(){
+const {data,error}=await db.auth.getSession();
+
+if(error || !data.session) return;
+
+try{
+const profile=await loadProfile(data.session.user);
+renderDashboard(profile,data.session.user);
+}catch(error){
+await db.auth.signOut();
+message(error.message || 'ไม่สามารถตรวจสอบสิทธิ์ได้',true);
+}
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+if(event==='SIGNED_OUT'){
+currentProfile=null;
+document.getElementById('dashboard').hidden=true;
+document.getElementById('login').hidden=false;
+}
+});
+
+checkSession();
+updateDate();
 </script>
 
 </body>
