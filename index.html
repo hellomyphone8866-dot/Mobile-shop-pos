@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>Mobile Shop POS</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172033;
+}
+header {
+  background: #101827;
+  color: white;
+  padding: 22px;
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 16px;
+}
+h1 { font-size: 24px; margin: 0; }
+h2 { font-size: 20px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 8px #0001;
+}
+.value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2563eb;
+  margin-top: 8px;
+}
+button {
+  background: white;
+  color: #172033;
+  border: 1px solid #dbe3ef;
+  border-radius: 16px;
+  padding: 22px 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.icon { display: block; font-size: 30px; }
+@media(min-width: 700px) {
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+<h1>📱 Mobile Shop POS</h1>
+<p>ระบบจัดการร้านโทรศัพท์</p>
+</header>
+<main>
+<h2>Dashboard</h2>
+<div class="grid">
+  <div class="card">ยอดขายวันนี้
+    <div class="value">0 ฿</div>
+  </div>
+  <div class="card">กำไรวันนี้
+    <div class="value">0 ฿</div>
+  </div>
+  <div class="card">สินค้าในสต็อก
+    <div class="value">0</div>
+  </div>
+  <div class="card">งานซ่อม
+    <div class="value">0</div>
+  </div>
+</div>
+<h2>เมนูหลัก</h2>
+<div class="grid" id="menu"></div>
+<p id="status"></p>
+</main>
+<script>
+const menus = [
+  ["🛒","ขายสินค้า"],
+  ["📦","สต็อกสินค้า"],
+  ["📥","รับสินค้าเข้า"],
+  ["🔄","รับซื้อ / เทิร์น"],
+  ["🔧","งานซ่อม"],
+  ["👥","ลูกค้า"],
+  ["📊","รายงานกำไร"],
+  ["⚙️","ตั้งค่าร้าน"]
+];
+menus.forEach(([icon, name]) => {
+  const btn = document.createElement("button");
+  btn.innerHTML =
+    `<span class="icon">${icon}</span>${name}`;
+  btn.onclick = () => {
+    document.getElementById("status").textContent =
+      name + " — รอพัฒนาระบบ";
+  };
+  document.getElementById("menu").appendChild(btn);
+});
+</script>
+</body>
+</html>
