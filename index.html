@@ -2,17 +2,57 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
 <title>Hello My Phone POS</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --cream: #FAF0DF;
+  --beige: #EAD2B2;
+  --brown: #51321F;
+  --dark: #40291D;
+  --border: #D8B58F;
+  --caramel: #D5AB80;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, Arial, sans-serif;
-  background: #EADBC5;
-  color: #40291D;
+  font-family: -apple-system, BlinkMacSystemFont,
+               Arial, sans-serif;
+  color: var(--brown);
+  background:
+    radial-gradient(ellipse at 0% 10%,
+      #F8E7CD 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 75%,
+      #F5E4CA 0%, transparent 50%),
+    linear-gradient(165deg,
+      #EAD2B2, #F4E2C8 48%, #E3BD94);
+  min-height: 100vh;
 }
-[hidden] { display: none !important; }
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+/* หน้าเข้าสู่ระบบ */
+
 #login {
   min-height: 100vh;
   display: flex;
@@ -21,176 +61,474 @@ body {
   justify-content: center;
   padding: 24px;
 }
+
 .logo {
   width: 100%;
   max-width: 220px;
   display: block;
-  border-radius: 16px;
+  border-radius: 20px;
 }
+
 .brand {
   font-size: 12px;
   letter-spacing: 3px;
-  margin: 12px 0 24px;
+  margin: 14px 0 24px;
 }
+
 .panel {
   width: 100%;
   max-width: 420px;
   padding: 24px;
-  background: #FFF9F0;
+  background: #FFF8EC;
   border-radius: 24px;
-  box-shadow: 0 8px 28px #40291D15;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 0 #D9B58E;
 }
-h1 { font-size: 26px; margin: 0 0 8px; }
-p { color: #806653; }
-button {
+
+h1, h2, p {
+  margin: 0;
+}
+
+p {
+  color: #806653;
+  line-height: 1.6;
+}
+
+.primary {
   width: 100%;
   padding: 16px;
-  border: 0;
-  border-radius: 14px;
-  background: #40291D;
+  border-radius: 16px;
+  background: var(--dark);
   color: #FFF9F0;
   font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
+  font-weight: 700;
+  margin: 14px 0;
 }
+
+/* หน้า Dashboard */
+
 #dashboard {
   max-width: 800px;
   margin: auto;
-  padding: 20px;
+  padding: 16px;
+  padding-bottom: 36px;
 }
-header {
-  background: #FFF9F0;
-  padding: 20px;
-  border-radius: 20px;
+
+/* ส่วนหัวร้าน */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 190px;
+  padding: 24px 14px 18px;
+  border-radius: 26px;
   margin-bottom: 16px;
+  background:
+    linear-gradient(110deg,
+      #FFF6E8, #F3DFC2);
+  border: 1px solid #F8E8D2;
 }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 65%;
+}
+
+.hero h1 {
+  font-size: clamp(24px, 5.7vw, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1px;
+  color: #51321F;
+}
+
+.hero-sub {
+  font-size: clamp(14px, 3.5vw, 21px);
+  font-weight: 700;
+  margin-top: 10px;
+  color: #69432C;
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  margin-top: 12px;
+  background: #FFF8EC;
+  border-radius: 30px;
+  box-shadow: 0 3px 0 #E5C9A7;
+  font-size: clamp(12px, 3vw, 17px);
+  font-weight: 600;
+}
+
+.bear {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36%;
+  height: 95%;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+
+/* การ์ดยอดขาย */
+
 .summary {
-  background: #40291D;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg,
+    #50311E, #68432B);
   color: #FFF9F0;
-  padding: 24px;
-  border-radius: 20px;
-  margin-bottom: 20px;
+  padding: 22px 20px;
+  border-radius: 26px;
+  min-height: 145px;
+  box-shadow: 0 6px 0 #D6B18A;
+  margin-bottom: 25px;
 }
+
+.summary-content {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+}
+
+.summary-label {
+  font-size: clamp(16px, 4vw, 23px);
+  font-weight: 700;
+  color: #FFF2DF;
+}
+
 .amount {
-  font-size: 32px;
-  font-weight: bold;
-  margin-top: 8px;
+  font-size: clamp(34px, 8vw, 58px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 5px 0 8px;
+  letter-spacing: -1px;
 }
+
+.summary-note {
+  border-top: 1px solid #A47A56;
+  padding-top: 7px;
+  font-size: 13px;
+  color: #F7E5CE;
+}
+
+.sales-art {
+  position: absolute;
+  right: 4px;
+  bottom: 5px;
+  width: 36%;
+  height: 90%;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+
+/* เมนูหลัก */
+
+.menu-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.menu-heading h2 {
+  font-size: 24px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.menu-heading::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  border-radius: 4px;
+  background: #D5AB80;
+}
+
 .menu {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
+
 .menu button {
-  background: #FFF9F0;
-  color: #40291D;
-  min-height: 100px;
-  border: 1px solid #D8C5AE;
+  background: #FAF1E3;
+  color: var(--brown);
+  min-height: 116px;
+  padding: 12px 6px;
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 #DDBB96;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(16px, 4vw, 21px);
+  font-weight: 700;
 }
-.menu span {
-  display: block;
-  font-size: 28px;
-  margin-bottom: 8px;
+
+.menu img {
+  width: 66px;
+  height: 58px;
+  object-fit: contain;
 }
-#detail { margin-top: 16px; }
+
+#detail {
+  margin-top: 22px;
+  max-width: none;
+}
+
+#detail h2 {
+  margin-bottom: 10px;
+}
+
 .small {
   font-size: 13px;
   color: #806653;
 }
+
+.exit {
+  margin-top: 24px;
+  padding: 12px;
+  width: 100%;
+  border-radius: 14px;
+  color: #69432C;
+  background: #F3E2CB;
+  font-size: 14px;
+}
+
+@media (min-width: 600px) {
+  #dashboard {
+    padding: 24px;
+  }
+
+  .hero {
+    min-height: 240px;
+    padding: 30px;
+  }
+
+  .menu button {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 360px) {
+  #dashboard {
+    padding: 12px;
+  }
+
+  .hero {
+    min-height: 170px;
+  }
+
+  .menu {
+    gap: 10px;
+  }
+
+  .menu button {
+    min-height: 100px;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <section id="login">
-  <img class="logo" src="./IMG_2538.jpeg"
+
+  <img class="logo"
+       src="./IMG_2538.jpeg"
        alt="Hello My Phone">
+
   <div class="brand">POINT OF SALE</div>
 
   <div class="panel">
+
     <h1>Hello My Phone</h1>
+
     <p>ระบบจัดการร้านโทรศัพท์มือถือ</p>
-    <button onclick="openDashboard()">
+
+    <button class="primary"
+            onclick="openDashboard()">
       เข้าสู่หน้าทดลอง
     </button>
-    <p class="small">โหมดทดลอง ยังไม่ใช่ระบบบัญชีจริง</p>
+
+    <p class="small">
+      โหมดทดลอง ยังไม่ใช่ระบบบัญชีจริง
+    </p>
+
   </div>
+
 </section>
 
 <main id="dashboard" hidden>
-  <header>
-    <h1>Hello My Phone</h1>
-    <p>ระบบจัดการร้าน POS</p>
-    <div id="today" class="small"></div>
+
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <h1>Hello My Phone</h1>
+
+      <div class="hero-sub">
+        ระบบจัดการร้าน POS
+      </div>
+
+      <div class="date-pill">
+        <span>▣</span>
+        <span id="today"></span>
+      </div>
+
+    </div>
+
+    <img class="bear"
+         src="./bear.webp"
+         alt="หมีน้อยประจำร้าน">
+
   </header>
 
-  <div class="summary">
-    ยอดขายวันนี้
-    <div class="amount">฿0.00</div>
-    <div style="font-size:12px;margin-top:8px">
-      ข้อมูลตัวอย่าง
+  <section class="summary">
+
+    <div class="summary-content">
+
+      <div class="summary-label">
+        ↗ ยอดขายวันนี้
+      </div>
+
+      <div class="amount">
+        ฿0.00
+      </div>
+
+      <div class="summary-note">
+        ⓘ ข้อมูลตัวอย่าง
+      </div>
+
     </div>
-  </div>
 
-  <h2>เมนูหลัก</h2>
-  <div class="menu">
-    <button onclick="showMenu('ขายสินค้า')">
-      <span>🛒</span>ขายสินค้า
-    </button>
-    <button onclick="showMenu('คลังสินค้า')">
-      <span>📦</span>คลังสินค้า
-    </button>
-    <button onclick="showMenu('ประวัติการขาย')">
-      <span>🧾</span>ประวัติการขาย
-    </button>
-    <button onclick="showMenu('จัดการพนักงาน')">
-      <span>👥</span>พนักงาน
-    </button>
-    <button onclick="showMenu('รายงานยอดขาย')">
-      <span>📊</span>รายงาน
-    </button>
-    <button onclick="showMenu('ตั้งค่าร้าน')">
-      <span>⚙️</span>ตั้งค่าร้าน
-    </button>
-  </div>
+    <img class="sales-art"
+         src="./sales.webp"
+         alt="ใบเสร็จและเหรียญ">
 
-  <section id="detail" class="panel" hidden>
-    <h2 id="menuTitle"></h2>
-    <p>เมนูนี้อยู่ระหว่างพัฒนา</p>
-    <button onclick="this.parentElement.hidden=true">
-      ปิดเมนู
-    </button>
   </section>
 
-  <button style="margin-top:24px"
+  <div class="menu-heading">
+    <h2>เมนูหลัก</h2>
+  </div>
+
+  <nav class="menu">
+
+    <button onclick="showMenu('ขายสินค้า')">
+      <img src="./cart.webp" alt="">
+      ขายสินค้า
+    </button>
+
+    <button onclick="showMenu('คลังสินค้า')">
+      <img src="./stock.webp" alt="">
+      คลังสินค้า
+    </button>
+
+    <button onclick="showMenu('ประวัติการขาย')">
+      <img src="./history.webp" alt="">
+      ประวัติการขาย
+    </button>
+
+    <button onclick="showMenu('จัดการพนักงาน')">
+      <img src="./staff.webp" alt="">
+      พนักงาน
+    </button>
+
+    <button onclick="showMenu('รายงานยอดขาย')">
+      <img src="./report.webp" alt="">
+      รายงาน
+    </button>
+
+    <button onclick="showMenu('ตั้งค่าร้าน')">
+      <img src="./settings.webp" alt="">
+      ตั้งค่าร้าน
+    </button>
+
+  </nav>
+
+  <section id="detail" class="panel" hidden>
+
+    <h2 id="menuTitle"></h2>
+
+    <p>เมนูนี้อยู่ระหว่างพัฒนา</p>
+
+    <button class="primary"
+            onclick="this.parentElement.hidden=true">
+      ปิดเมนู
+    </button>
+
+  </section>
+
+  <button class="exit"
           onclick="backToStart()">
     ออกจากโหมดทดลอง
   </button>
+
 </main>
 
 <script>
-function openDashboard() {
-  document.getElementById("login").hidden = true;
-  document.getElementById("dashboard").hidden = false;
+
+function updateDate() {
+
   document.getElementById("today").textContent =
     new Date().toLocaleDateString("th-TH", {
       day: "numeric",
       month: "long",
-      year: "numeric"
+      year: "numeric",
+      timeZone: "Asia/Bangkok"
     });
+
 }
-function showMenu(name) {
-  document.getElementById("menuTitle").textContent = name;
-  document.getElementById("detail").hidden = false;
-  document.getElementById("detail").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-function backToStart() {
-  document.getElementById("dashboard").hidden = true;
-  document.getElementById("login").hidden = false;
-  document.getElementById("detail").hidden = true;
+
+function openDashboard() {
+
+  document.getElementById("login").hidden = true;
+
+  document.getElementById("dashboard").hidden = false;
+
+  updateDate();
+
   window.scrollTo(0, 0);
+
 }
+
+function showMenu(name) {
+
+  document.getElementById("menuTitle").textContent =
+    name;
+
+  document.getElementById("detail").hidden = false;
+
+  document.getElementById("detail").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+}
+
+function backToStart() {
+
+  document.getElementById("dashboard").hidden = true;
+
+  document.getElementById("login").hidden = false;
+
+  document.getElementById("detail").hidden = true;
+
+  window.scrollTo(0, 0);
+
+}
+
+setInterval(updateDate, 60000);
+
 </script>
+
 </body>
 </html>
